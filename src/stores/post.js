@@ -12,7 +12,7 @@ export const usePostsStore = defineStore("post", {
       {
         id: 2,
         title: "Hora de CODAR Bro...",
-        content: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis pariatur quasi nisi unde dignissimos maiores, quo optio laboriosam, at aliquid sapiente nulla asperiores tenetur laudantium eligendi amet veritatis qui minima."
+        content: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis pariatur quasi nisi unde dignissimos maiores, quo optio laboriosam, at aliquid sapiente nulla asperiores tenetur laudantium eligendi amet veritatis qui minima. Facilis pariatur quasi nisi unde dignissimos maiores, quo optio laboriosam, at aliquid sapiente nulla asperiores tenetur laudantium eligendi amet veritatis qui minima. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis pariatur quasi nisi unde dignissimos maiores, quo optio laboriosam, at aliquid sapiente nulla asperiores tenetur laudantium eligendi amet veritatis qui minima. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis pariatur quasi nisi unde dignissimos maiores, quo optio laboriosam, at aliquid sapiente nulla asperiores tenetur laudantium eligendi amet veritatis qui minima. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis pariatur quasi nisi unde dignissimos maiores, quo optio laboriosam, at aliquid sapiente nulla asperiores tenetur laudantium eligendi amet veritatis qui minima. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis pariatur quasi nisi unde dignissimos maiores, quo optio laboriosam, at aliquid sapiente nulla asperiores tenetur laudantium eligendi amet veritatis qui minima. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Facilis pariatur quasi nisi unde dignissimos maiores, quo optio laboriosam, at aliquid sapiente nulla asperiores tenetur laudantium eligendi amet veritatis qui minima."
       },
       {
         id: 3,
@@ -48,6 +48,18 @@ export const usePostsStore = defineStore("post", {
         title: post.title,
         content: post.content
       })
-    }
+    },
+
+    editPost(id, post) {
+      const index = this.posts.findIndex(p => p.id == id);
+      const postEdit = this.posts[index];
+      postEdit.title = post.title;
+      postEdit.content = post.content;
+    },
+
+    getPost(idFromRoute) {
+      const index = this.posts.findIndex(p => p.id == idFromRoute);
+      return this.posts[index];
+    },
   }
 });

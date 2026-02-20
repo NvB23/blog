@@ -1,6 +1,7 @@
 <script setup>
   import HeaderComponent from '@/components/HeaderComponent.vue';
   import PostComponent from '@/components/PostComponent.vue';
+import router from '@/router';
   import { usePostsStore } from '@/stores/post';
 
 
@@ -8,6 +9,10 @@
 
   function deletePost(id) {
     postsStore.removePost(id)
+  }
+
+  function editPost(id) {
+    router.push(`/edit-post/${id}`)
   }
 
 </script>
@@ -19,8 +24,8 @@
       <div class="flex items-center justify-center w-full h-full m-50" v-if="postsStore.posts.length == 0">
         <span class="text-xl text-blue-500">Sem Posts por Aqui</span>
       </div>
-      <div v-else v-for="post in postsStore.posts" :key="post.id">
-        <PostComponent :post="post" @deletePost="deletePost" />
+      <div class="w-full" v-else v-for="post in postsStore.posts" :key="post.id">
+        <PostComponent :post="post" @deletePost="deletePost" @editPost="editPost" />
       </div>
     </div>
   </div>
